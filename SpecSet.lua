@@ -7,6 +7,7 @@ local L = {
 	EQUIPMENT_SET = "Equipment Set",
 	NO_SET = "No Equipment Set",
 	TOOLTIP = "Equipped automatically when this specialization becomes active.",
+	NO_SETS_TOOLTIP = "Create an equipment set in the Equipment Manager (Character window) first.",
 	DEFERRED = "Equipment set \"%s\" will be equipped after combat.",
 	MISSING = "The equipment set assigned to your %s specialization no longer exists.",
 	FAILED = "Couldn't equip \"%s\". Some items may be missing.",
@@ -19,6 +20,7 @@ local NO_SET_ID = -1;
 
 local db;
 local dropdown;
+local dropdownIcon;
 local eventFrame = CreateFrame("Frame");
 
 local function Print(fmt, ...)
@@ -127,16 +129,36 @@ local function RefreshDropdown()
 	local shown = GetNumSpecGroups() > 1 and not talentsFrame:IsInspecting();
 	dropdown:SetShown(shown);
 	if shown then
+		-- Grayed out until there's a set to pick; EQUIPMENT_SETS_CHANGED re-enables it.
+		local hasSets = C_EquipmentSet.GetNumEquipmentSets() > 0;
+		dropdown:SetEnabled(hasSets);
+		if dropdownIcon then
+			dropdownIcon:SetDesaturated(not hasSets);
+		end
 		dropdown:GenerateMenu();
 	end
 end
 
 local function CreateDropdown(talentsFrame)
 	dropdown = CreateFrame("DropdownButton", nil, talentsFrame, "WowStyle1DropdownTemplate");
-	dropdown:SetSize(200, 25);
+	dropdown:SetSize(180, 25);
 	dropdown:SetFrameLevel(1010);
-	-- The slot Blizzard reserves for the (hidden on Forever) loadout dropdown.
-	dropdown:SetPoint("BOTTOMLEFT", talentsFrame.Background, "BOTTOMLEFT", 48, 6);
+
+	-- The Character window's Equipment Manager tab icon marks what the dropdown is for. It's a
+	-- child of the dropdown, so it hides along with it.
+	local prefixWidth = 0;
+	local tab = PAPERDOLL_SIDEBARTAB_EQUIPMENTMANAGER;
+	if tab and tab.icon and tab.texCoords then
+		dropdownIcon = dropdown:CreateTexture(nil, "ARTWORK");
+		dropdownIcon:SetSize(22, 22);
+		dropdownIcon:SetTexture(tab.icon);
+		dropdownIcon:SetTexCoord(unpack(tab.texCoords));
+		dropdownIcon:SetPoint("RIGHT", dropdown, "LEFT", -8, 0);
+		prefixWidth = 30;
+	end
+
+	-- The slot Blizzard reserves for the (hidden on Forever) loadout dropdown, icon first.
+	dropdown:SetPoint("BOTTOMLEFT", talentsFrame.Background, "BOTTOMLEFT", 48 + prefixWidth, 6);
 
 	dropdown:SetSelectionText(function()
 		return SetText(GetAssignedSet(GetViewedSpecGroup(talentsFrame)));
@@ -163,10 +185,16 @@ local function CreateDropdown(talentsFrame)
 		end
 	end);
 
+	-- Keep the tooltip working while disabled, so it can explain why.
+	dropdown:SetMotionScriptsWhileDisabled(true);
 	dropdown:HookScript("OnEnter", function(self)
 		GameTooltip:SetOwner(self, "ANCHOR_RIGHT");
 		GameTooltip_SetTitle(GameTooltip, L.EQUIPMENT_SET);
-		GameTooltip_AddNormalLine(GameTooltip, L.TOOLTIP);
+		if self:IsEnabled() then
+			GameTooltip_AddNormalLine(GameTooltip, L.TOOLTIP);
+		else
+			GameTooltip_AddErrorLine(GameTooltip, L.NO_SETS_TOOLTIP);
+		end
 		GameTooltip:Show();
 	end);
 	dropdown:HookScript("OnLeave", GameTooltip_Hide);

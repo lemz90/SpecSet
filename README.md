@@ -6,7 +6,7 @@ No configuration window and no extra gear storage: you pick a set right in the t
 
 ## Install
 
-1. Download `SpecSet-1.0.3.zip`.
+1. Download `SpecSet-1.0.4.zip`.
 2. Extract it into your Forever AddOns folder:
    - Windows: `C:\Program Files (x86)\World of Warcraft\_forever_\Interface\AddOns\`
    - macOS: `/Applications/World of Warcraft/_forever_/Interface/AddOns/`

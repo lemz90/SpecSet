@@ -1,5 +1,10 @@
 # Changelog
 
+## 1.0.4
+
+- Added the Equipment Manager icon next to the dropdown, so it's clear what it's for once a set is chosen.
+- The dropdown is grayed out until you've saved an equipment set, and its tooltip explains how to make one.
+
 ## 1.0.3
 
 - Renamed from SpecGear to SpecSet. If you had SpecGear installed, delete its folder from your AddOns and pick your sets again in the talent window.
