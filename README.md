@@ -1,4 +1,4 @@
-# SpecGear
+# SpecSet
 
 Automatically equips your Equipment Manager sets when you switch between your primary and secondary talent specs in WoW Forever.
 
@@ -6,12 +6,12 @@ No configuration window and no extra gear storage: you pick a set right in the t
 
 ## Install
 
-1. Download `SpecGear-1.0.2.zip`.
+1. Download `SpecSet-1.0.3.zip`.
 2. Extract it into your Forever AddOns folder:
    - Windows: `C:\Program Files (x86)\World of Warcraft\_forever_\Interface\AddOns\`
    - macOS: `/Applications/World of Warcraft/_forever_/Interface/AddOns/`
-3. Check the result. The folder should be `AddOns\SpecGear\SpecGear.toc`, not `AddOns\SpecGear\SpecGear\SpecGear.toc`.
-4. Restart the game, or `/reload` if you're already logged in. Make sure **SpecGear** is enabled in the AddOns list on the character screen.
+3. Check the result. The folder should be `AddOns\SpecSet\SpecSet.toc`, not `AddOns\SpecSet\SpecSet\SpecSet.toc`.
+4. Restart the game, or `/reload` if you're already logged in. Make sure **SpecSet** is enabled in the AddOns list on the character screen.
 
 ## Usage
 
@@ -33,7 +33,7 @@ That's it. When you activate a spec, its set is equipped as soon as the switch f
 
 ## Uninstall
 
-Delete the `SpecGear` folder from your AddOns folder.
+Delete the `SpecSet` folder from your AddOns folder.
 
 ## License
 

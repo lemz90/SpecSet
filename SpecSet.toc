@@ -1,11 +1,11 @@
 ## Interface: 16001
-## Title: SpecGear
+## Title: SpecSet
 ## Notes: Equips an Equipment Manager set when you switch between your primary and secondary talent specs.
 ## Author: Lemz
-## Version: 1.0.2
+## Version: 1.0.3
 ## Category: Inventory
 ## X-License: MIT
 ## AllowLoadGameType: camelot
-## SavedVariablesPerCharacter: SpecGearDB
+## SavedVariablesPerCharacter: SpecSetDB
 
-SpecGear.lua
+SpecSet.lua

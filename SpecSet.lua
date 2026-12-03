@@ -1,4 +1,4 @@
--- SpecGear: equip a native Equipment Manager set when the active talent spec group changes.
+-- SpecSet: equip a native Equipment Manager set when the active talent spec group changes.
 -- Assignments are stored per character as { [specGroupIndex] = equipmentSetID }.
 
 local ADDON_NAME = ...;
@@ -23,7 +23,7 @@ local eventFrame = CreateFrame("Frame");
 
 local function Print(fmt, ...)
 	local msg = fmt:format(...);
-	DEFAULT_CHAT_FRAME:AddMessage(NORMAL_FONT_COLOR:WrapTextInColorCode("SpecGear: ") .. msg);
+	DEFAULT_CHAT_FRAME:AddMessage(NORMAL_FONT_COLOR:WrapTextInColorCode("SpecSet: ") .. msg);
 end
 
 local function GetSetInfo(setID)
@@ -143,7 +143,7 @@ local function CreateDropdown(talentsFrame)
 	end);
 
 	dropdown:SetupMenu(function(_, rootDescription)
-		rootDescription:SetTag("MENU_SPECGEAR_EQUIPMENT_SET");
+		rootDescription:SetTag("MENU_SPECSET_EQUIPMENT_SET");
 
 		-- Read the viewed tab at click time, never from when the menu was built.
 		local function IsSelected(setID)
@@ -191,8 +191,8 @@ eventFrame:SetScript("OnEvent", function(self, event, ...)
 			return;
 		end
 		self:UnregisterEvent("ADDON_LOADED");
-		SpecGearDB = SpecGearDB or {};
-		db = SpecGearDB;
+		SpecSetDB = SpecSetDB or {};
+		db = SpecSetDB;
 
 		self:RegisterEvent("ACTIVE_TALENT_GROUP_CHANGED");
 		self:RegisterEvent("EQUIPMENT_SETS_CHANGED");
