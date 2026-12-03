@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="400" height="400" viewBox="0 0 400 400">
+  <defs>
+    <radialGradient id="bg" cx="50%" cy="40%" r="70%">
+      <stop offset="0" stop-color="#2b2118"/>
+      <stop offset="1" stop-color="#0e0b08"/>
+    </radialGradient>
+    <linearGradient id="gold" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#ffe08a"/>
+      <stop offset="1" stop-color="#c98a1c"/>
+    </linearGradient>
+  </defs>
+  <rect width="400" height="400" fill="url(#bg)"/>
+  <rect x="10" y="10" width="380" height="380" rx="48" fill="none" stroke="#6b5230" stroke-width="4"/>
+
+  <!-- Gear: 10 teeth around a ring -->
+  <g transform="translate(200 200)" fill="url(#gold)">
+    <g id="tooth"><rect x="-17" y="-150" width="34" height="46" rx="6"/></g>
+    <use href="#tooth" transform="rotate(36)"/>
+    <use href="#tooth" transform="rotate(72)"/>
+    <use href="#tooth" transform="rotate(108)"/>
+    <use href="#tooth" transform="rotate(144)"/>
+    <use href="#tooth" transform="rotate(180)"/>
+    <use href="#tooth" transform="rotate(216)"/>
+    <use href="#tooth" transform="rotate(252)"/>
+    <use href="#tooth" transform="rotate(288)"/>
+    <use href="#tooth" transform="rotate(324)"/>
+    <circle r="114"/>
+    <circle r="84" fill="#17120d"/>
+  </g>
+
+  <!-- Swap arrows inside the gear -->
+  <g fill="none" stroke="url(#gold)" stroke-width="14" stroke-linecap="round">
+    <path d="M150 188 A52 52 0 0 1 246 168"/>
+    <path d="M250 212 A52 52 0 0 1 154 232"/>
+  </g>
+  <g fill="url(#gold)">
+    <path d="M262 150 L258 190 L224 172 Z"/>
+    <path d="M138 250 L142 210 L176 228 Z"/>
+  </g>
+</svg>
