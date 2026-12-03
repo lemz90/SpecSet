@@ -8,33 +8,77 @@
       <stop offset="0" stop-color="#ffe08a"/>
       <stop offset="1" stop-color="#c98a1c"/>
     </linearGradient>
+    <linearGradient id="steel" x1="0" y1="0" x2="0.35" y2="1">
+      <stop offset="0" stop-color="#f1f4f6"/>
+      <stop offset="0.45" stop-color="#a9b3bb"/>
+      <stop offset="1" stop-color="#525c65"/>
+    </linearGradient>
+    <linearGradient id="steelDark" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#9aa4ad"/>
+      <stop offset="1" stop-color="#3c444b"/>
+    </linearGradient>
+    <linearGradient id="pauldron" x1="0.2" y1="0" x2="0.6" y2="1">
+      <stop offset="0" stop-color="#ffffff"/>
+      <stop offset="0.4" stop-color="#b9c2c9"/>
+      <stop offset="1" stop-color="#4b545c"/>
+    </linearGradient>
+    <pattern id="mail" width="10" height="8" patternUnits="userSpaceOnUse">
+      <rect width="10" height="8" fill="#2a3036"/>
+      <circle cx="5" cy="4" r="3.4" fill="none" stroke="#aeb7be" stroke-width="1.6"/>
+      <circle cx="0" cy="0" r="3.4" fill="none" stroke="#7f8a93" stroke-width="1.6"/>
+      <circle cx="10" cy="0" r="3.4" fill="none" stroke="#7f8a93" stroke-width="1.6"/>
+      <circle cx="0" cy="8" r="3.4" fill="none" stroke="#7f8a93" stroke-width="1.6"/>
+      <circle cx="10" cy="8" r="3.4" fill="none" stroke="#7f8a93" stroke-width="1.6"/>
+    </pattern>
   </defs>
+
   <rect width="400" height="400" fill="url(#bg)"/>
   <rect x="10" y="10" width="380" height="380" rx="48" fill="none" stroke="#6b5230" stroke-width="4"/>
 
-  <!-- Gear: 10 teeth around a ring -->
-  <g transform="translate(200 200)" fill="url(#gold)">
-    <g id="tooth"><rect x="-17" y="-150" width="34" height="46" rx="6"/></g>
-    <use href="#tooth" transform="rotate(36)"/>
-    <use href="#tooth" transform="rotate(72)"/>
-    <use href="#tooth" transform="rotate(108)"/>
-    <use href="#tooth" transform="rotate(144)"/>
-    <use href="#tooth" transform="rotate(180)"/>
-    <use href="#tooth" transform="rotate(216)"/>
-    <use href="#tooth" transform="rotate(252)"/>
-    <use href="#tooth" transform="rotate(288)"/>
-    <use href="#tooth" transform="rotate(324)"/>
-    <circle r="114"/>
-    <circle r="84" fill="#17120d"/>
+  <!-- Swap arrows circling the chestplate -->
+  <g id="arrow">
+    <path d="M49.6 145.3 A160 160 0 0 1 350.4 145.3" fill="none" stroke="url(#gold)" stroke-width="14" stroke-linecap="round"/>
+    <path d="M357.9 166 L365.2 133.5 L331.4 145.9 Z" fill="#e8b54a" stroke="#e8b54a" stroke-width="6" stroke-linejoin="round"/>
+  </g>
+  <use href="#arrow" transform="rotate(180 200 200)"/>
+
+  <g stroke="#15181b" stroke-width="4" stroke-linejoin="round">
+    <!-- Chainmail skirt -->
+    <path d="M136 266 Q200 284 264 266 L268 304 Q200 324 132 304 Z" fill="url(#mail)"/>
+
+    <!-- Torso -->
+    <path d="M148 110 Q200 146 252 110 L264 120 L268 262 Q200 282 132 262 L136 120 Z" fill="url(#steelDark)"/>
+
+    <!-- Chest plates -->
+    <path d="M142 132 Q172 146 197 152 L197 206 Q166 214 143 202 Z" fill="url(#steel)"/>
+    <path d="M258 132 Q228 146 203 152 L203 206 Q234 214 257 202 Z" fill="url(#steel)"/>
+
+    <!-- Ab plates -->
+    <path d="M142 212 Q200 228 258 212 L260 232 Q200 248 140 232 Z" fill="url(#steel)"/>
+    <path d="M140 237 Q200 253 260 237 L262 256 Q200 272 138 256 Z" fill="url(#steel)"/>
+
+    <!-- Belt and buckle -->
+    <path d="M132 258 Q200 276 268 258 L268 276 Q200 294 132 276 Z" fill="#3a2a1a"/>
+    <rect x="186" y="266" width="28" height="22" rx="4" fill="url(#gold)"/>
+
+    <!-- Gorget -->
+    <path d="M152 106 Q200 140 248 106 L242 96 Q200 126 158 96 Z" fill="url(#steel)"/>
   </g>
 
-  <!-- Swap arrows inside the gear -->
-  <g fill="none" stroke="url(#gold)" stroke-width="14" stroke-linecap="round">
-    <path d="M150 188 A52 52 0 0 1 246 168"/>
-    <path d="M250 212 A52 52 0 0 1 154 232"/>
+  <!-- Pauldrons (left, then mirrored right) -->
+  <g id="shoulder" stroke="#15181b" stroke-width="4" stroke-linejoin="round">
+    <path d="M98 196 Q116 196 140 182 L142 204 Q122 216 104 216 Z" fill="url(#pauldron)"/>
+    <path d="M90 174 Q112 172 140 158 L141 184 Q118 198 96 198 Z" fill="url(#pauldron)"/>
+    <path d="M84 166 Q80 106 142 98 Q172 98 176 122 Q150 130 136 146 Q114 164 84 166 Z" fill="url(#pauldron)"/>
+    <g fill="#e8b54a" stroke="#5a3d12" stroke-width="2">
+      <circle cx="110" cy="130" r="5"/>
+      <circle cx="132" cy="114" r="5"/>
+      <circle cx="152" cy="108" r="5"/>
+    </g>
   </g>
-  <g fill="url(#gold)">
-    <path d="M262 150 L258 190 L224 172 Z"/>
-    <path d="M138 250 L142 210 L176 228 Z"/>
-  </g>
+  <use href="#shoulder" transform="translate(400 0) scale(-1 1)"/>
+
+  <!-- Highlights -->
+  <path d="M150 138 Q168 146 184 150" fill="none" stroke="#ffffff" stroke-opacity="0.7" stroke-width="4" stroke-linecap="round"/>
+  <path d="M100 140 Q104 118 126 108" fill="none" stroke="#ffffff" stroke-opacity="0.8" stroke-width="4" stroke-linecap="round"/>
 </svg>

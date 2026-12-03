@@ -2,6 +2,10 @@
 
 Copy these into the CurseForge project form. This file isn't shipped in the addon zip.
 
+## Project name
+
+SpecSet - Equipment Sets per Spec
+
 ## Summary (one line)
 
 Automatically equips the right Equipment Manager set when you switch talent specs.
