@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.0.5
+
+- Fixed the active spec's equipment set sometimes being unassigned after logging in.
+
 ## 1.0.4
 
 - Added the Equipment Manager icon next to the dropdown, so it's clear what it's for once a set is chosen.

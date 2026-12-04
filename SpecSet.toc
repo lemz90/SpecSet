@@ -2,7 +2,7 @@
 ## Title: SpecSet |cff999999- Equipment Sets per Spec|r
 ## Notes: Equips an Equipment Manager set when you switch between your primary and secondary talent specs.
 ## Author: Lemz
-## Version: 1.0.4
+## Version: 1.0.5
 ## Category: Inventory
 ## X-License: MIT
 ## AllowLoadGameType: camelot

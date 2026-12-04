@@ -9,11 +9,8 @@ local L = {
 	TOOLTIP = "Equipped automatically when this specialization becomes active.",
 	NO_SETS_TOOLTIP = "Create an equipment set in the Equipment Manager (Character window) first.",
 	DEFERRED = "Equipment set \"%s\" will be equipped after combat.",
-	MISSING = "The equipment set assigned to your %s specialization no longer exists.",
 	FAILED = "Couldn't equip \"%s\". Some items may be missing.",
 };
-
-local SPEC_LABELS = { DUAL_SPEC_PRIMARY or "Primary", DUAL_SPEC_SECONDARY or "Secondary" };
 
 -- Equipment set IDs start at 0, so "None" needs a value no set can have.
 local NO_SET_ID = -1;
@@ -47,8 +44,8 @@ local function SetAssignedSet(specGroup, setID)
 end
 
 -- Drop assignments whose set was deleted. Renames need no handling since IDs are stable.
--- An empty list is never treated as authoritative, so a late-loading set list can't wipe
--- assignments; a stale ID is still caught when it's next equipped.
+-- This is the only place assignments are cleared, and an empty list is never treated as
+-- authoritative, so a set list that hasn't loaded yet can't wipe them.
 local function PruneMissingSets()
 	if C_EquipmentSet.GetNumEquipmentSets() == 0 then
 		return;
@@ -79,13 +76,10 @@ local function EquipForActiveSpec()
 		return;
 	end
 
+	-- A set that can't be found yet (such as during login, before the set list loads) is
+	-- skipped, never cleared: deletions are handled by PruneMissingSets.
 	local name, _, isEquipped = GetSetInfo(setID);
-	if not name then
-		SetAssignedSet(specGroup, nil);
-		Print(L.MISSING, SPEC_LABELS[specGroup] or specGroup);
-		return;
-	end
-	if isEquipped then
+	if not name or isEquipped then
 		return;
 	end
 
